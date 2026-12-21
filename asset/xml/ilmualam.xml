@@ -4,9 +4,8 @@
 <b:with value='data:view.isSearch and (data:blog.view == &quot;json&quot;)' var='isFeed'>
 <head>
 <b:include name='pbt-head'/>
-<link href='https://live.demand.supply' rel='preconnect'/>
+<link crossorigin='anonymous' href='https://raw.githubusercontent.com' rel='preconnect'/>
 <link href='https://googleads.g.doubleclick.net' rel='dns-prefetch'/>
-<link href='https://securepubads.g.doubleclick.net' rel='dns-prefetch'/>
 <link href='https://tpc.googlesyndication.com' rel='dns-prefetch'/>
 <link href='https://cdn.islamic.network' rel='dns-prefetch'/>
 <link href='https://apis.quran.foundation' rel='dns-prefetch'/>
@@ -39,7 +38,8 @@
 try{if(localStorage.dark_mode==="true")document.documentElement.classList.add("is-dark")}catch(e){}
 //]]>
 </script>
-<script data-cfasync='false' defer='defer' src='https://live.demand.supply/up.js' type='text/javascript'/>
+<!-- ADSENSE-VERIFICATION -->
+<meta content='ca-pub-0182550701431501' name='google-adsense-account'/>
 <b:if cond='!data:view.isLayoutMode and !data:isFeed'>
 <b:skin version='2.2.0'><![CDATA[/*
 -----------------------------------------------
@@ -976,7 +976,6 @@ html:not([native-cookie]) .cookie-choices-info{display:none}
 .pbt-ad{display:flex;justify-content:center}
 .pbt-ad img{display:block;line-height:1;border-radius:0}
 ins.adsbygoogle-noablate[data-anchor-shown="true"]{z-index:990!important}
-.content-wrap > .google-auto-placed{display:none!important}
 #hidden,.is-empty{display:none}
 .CSS_LIGHTBOX{z-index:999999!important}
 .CSS_LIGHTBOX_BG_MASK{background-color:var(--rgba-90)!important;opacity:1!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -1030,6 +1029,8 @@ ins.adsbygoogle-noablate[data-anchor-shown="true"]{z-index:990!important}
 .to-top{--inset:1.25rem}
 .menu-on .to-top{opacity:0!important}
 }
+.billboard_ad_slot{width:320px;height:100px}@media(min-width:500px){.billboard_ad_slot{width:468px;height:60px}}@media(min-width:800px){.billboard_ad_slot{width:728px;height:90px}}@media(min-width:1024px){.billboard_ad_slot{width:970px;height:250px}}
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width: 768px) {
 .related-items .entry-title{font-size:1.125rem}
 .FeaturedPost .card{--padding:1.25rem}
@@ -1123,10 +1124,7 @@ ins.adsbygoogle-noablate[data-anchor-shown="true"]{z-index:990!important}
 .ibtnx {display:block !important; width:100%; box-sizing:border-box; margin:4px 0 !important; white-space:normal; padding:9px 12px !important; font-size:13px !important;}
 .icta-files {font-size:0.85rem;}}
 
-/* --- CLS Prevention for Sulvo/Ad units --- */
-.demand-supply{display:block;min-height:100px;width:100%}
-body > .demand-supply{min-height:0}
-.rr-container .demand-supply{min-height:280px}
+/* --- CLS Prevention for AdSense units --- */
 ins.adsbygoogle[data-ad-format="auto"]{display:block;min-height:100px}
 ins.adsbygoogle[data-ad-slot]{display:block}
 /* --- Reading Time display --- */
@@ -1151,8 +1149,8 @@ ins.adsbygoogle[data-ad-slot]{display:block}
 .sidebar-search-btn:hover{color:var(--accent-color)}
 /* --- Search popup view-all --- */
 .main-search .view-all{padding:0.75rem 1.5rem 1.25rem;border-top:1px solid var(--border-color);font-size:0.8125rem}
-.main-search .view-all a{color:var(--meta-color)}
-.main-search .view-all a:hover{color:var(--accent-color)}
+.main-search .view-all a{color:#fff!important;}
+.main-search .view-all a:hover{color:#249749;}
 /* --- Telegram share button --- */
 .social:not(.share-b) .telegram a:before,.social:not(.share-b) .telegram a{color:#229ED9}
 /* --- Sitemap page styles --- */
@@ -1207,7 +1205,7 @@ ins.adsbygoogle[data-ad-slot]{display:block}
 .grid-items .entry-title{font-size:1.125rem}
 }
 @media (max-width: 1024px) {
-.sidebar .is-ad,.sidebar .widget:has(.demand-supply){display:none}
+.sidebar .is-ad{display:none}
 }
 /* --- Zero-CLS sidebar getPosts (4 posts = 2 rows) and related (6 posts = 2 rows on desktop) --- */
 :root{--side-head:5.5rem}
@@ -1237,6 +1235,16 @@ ins.adsbygoogle[data-ad-slot]{display:block}
 @media (max-width: 680px) {
 .sidebar .getPosts .widget-content{--cw:calc((100% - 1.5rem) / 2)}
 }
+/* --- Collapse empty or unfilled AdSense containers cleanly --- */
+.before-ads:empty,.after-ads:empty,.before-ads:has(ins.adsbygoogle[data-ad-status="unfilled"]),.after-ads:has(ins.adsbygoogle[data-ad-status="unfilled"]),.article-ads:has(ins.adsbygoogle[data-ad-status="unfilled"]){min-height:0!important;margin:0!important}
+.before-ads:has(ins.adsbygoogle[data-ad-status="unfilled"]) .widget,.after-ads:has(ins.adsbygoogle[data-ad-status="unfilled"]) .widget{margin:0!important}
+.sidebar .widget:has(> .widget-content > ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
+/* --- Shield theme UI lists from unscoped post-body <style> rules --- */
+.social > li,.footer-menu li,.list-style > li,.cloud-style > li{display:block;margin:0;padding:0;line-height:normal}
+.main-nav > li,.ia-breadcrumb__list > li{margin:0;padding:0}
+.social > li:before,.social > li::before,.main-nav li:before,.main-nav li::before,.ia-breadcrumb__list li:before,.ia-breadcrumb__list li::before,.footer-menu li:before,.footer-menu li::before,.list-style li:before,.list-style li::before,.cloud-style li:before,.cloud-style li::before{content:none!important;display:none!important}
+.sidebar .social a{white-space:nowrap}
+.sidebar .social span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ]]></b:skin>
 </b:if>
 <b:if cond='data:view.isLayoutMode'>
@@ -2615,7 +2623,7 @@ body#layout #hidden{display:none!important}
 <b:if cond='!data:isFeed'>
   <!-- Miscellaneous -->
   <b:include name='pbt-var'/>
-  <b:if cond='data:widgets.AdSense.first or data:blog.adsenseClientId'>
+  <b:if cond='data:widgets.AdSense.first and !data:blog.adsenseClientId'>
     <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'/>
   </b:if>
   <b:if cond='data:blog.analyticsAccountNumber'>
@@ -2730,21 +2738,23 @@ body#layout #hidden{display:none!important}
                   <b:section class='main-menu' id='main-menu' maxwidgets='1' name='Header Menu' showaddelement='no'>
                     <b:widget id='LinkList200' locked='true' title='' type='LinkList' visible='true'>
                       <b:widget-settings>
-                        <b:widget-setting name='text-8'>Contact</b:widget-setting>
-                        <b:widget-setting name='link-7'>/p/kalkulator-zakat.html</b:widget-setting>
-                        <b:widget-setting name='link-8'>/p/contact.html</b:widget-setting>
-                        <b:widget-setting name='link-5'>#</b:widget-setting>
-                        <b:widget-setting name='link-6'>/p/kalkulator-faraid.html</b:widget-setting>
+                        <b:widget-setting name='text-9'>Contact</b:widget-setting>
+                        <b:widget-setting name='link-9'>/p/contact.html</b:widget-setting>
+                        <b:widget-setting name='text-8'>_Kalkulator Zakat</b:widget-setting>
+                        <b:widget-setting name='link-7'>/p/kalkulator-faraid.html</b:widget-setting>
+                        <b:widget-setting name='link-8'>/p/kalkulator-zakat.html</b:widget-setting>
+                        <b:widget-setting name='link-5'>https://quran.ilmualam.com/waktu-berbuka-puasa/</b:widget-setting>
+                        <b:widget-setting name='link-6'>#</b:widget-setting>
                         <b:widget-setting name='link-3'>https://quran.ilmualam.com/</b:widget-setting>
                         <b:widget-setting name='link-4'>/p/waktu-solat-malaysia.html</b:widget-setting>
                         <b:widget-setting name='text-1'>About</b:widget-setting>
                         <b:widget-setting name='text-0'>Home</b:widget-setting>
                         <b:widget-setting name='text-3'>Quran Online</b:widget-setting>
                         <b:widget-setting name='text-2'>Categories</b:widget-setting>
-                        <b:widget-setting name='text-5'>Tools</b:widget-setting>
+                        <b:widget-setting name='text-5'>Waktu Berbuka Puasa</b:widget-setting>
                         <b:widget-setting name='text-4'>Waktu Solat</b:widget-setting>
-                        <b:widget-setting name='text-7'>_Kalkulator Zakat</b:widget-setting>
-                        <b:widget-setting name='text-6'>_Kalkulator Faraid</b:widget-setting>
+                        <b:widget-setting name='text-7'>_Kalkulator Faraid</b:widget-setting>
+                        <b:widget-setting name='text-6'>Tools</b:widget-setting>
                         <b:widget-setting name='sorting'>NONE</b:widget-setting>
                         <b:widget-setting name='link-1'>/p/about.html</b:widget-setting>
                         <b:widget-setting name='link-2'>{getPosts} $label={Islamik/Doa/Al-Quran/Zikir}</b:widget-setting>
@@ -2842,47 +2852,18 @@ body#layout #hidden{display:none!important}
     <b:if cond='data:view.isLayoutMode or (data:view.isHomepage and (data:widgets any w =&gt; w.sectionId == &quot;home-ads&quot;))'>
       <section class='home-ads flex-c'>
         <b:section class='container' id='home-ads' maxwidgets='1' name='Home ADS' showaddelement='yes'>
-          <b:widget id='HTML2' locked='false' title='' type='HTML' visible='false'>
+          <b:widget id='HTML5' locked='false' title='' type='HTML' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[<section class="hero-ia" lang="ms" dir="ltr">
-  <div class="hero-ia__inner">
-    <h1>Ilmu Islam Moden: Mudah, Sahih, Pantas</h1>
-    <p class="lead">Baca Al-Qur'an, hadis, doa & tazkirah - dengan carian pintar dan audio. Sesuai untuk semua peringkat.</p>
-
-    <form class="site-search" action="/search" method="get">
-      <input type="text" name="q" placeholder="Cari surah, doa, hadis, topik..." aria-label="Cari ilmu"/>
-      <button type="submit">Cari</button>
-    </form>
-
-    <div class="hero-ia__cta">
-      <a class="btn" href="/p/quran.html">Baca Al-Qur'an</a>
-      <a class="btn ghost" href="/p/asmaul-husna.html">Asmaul Husna</a>
-      <a class="btn ghost" href="/search/label/Doa%20%26%20Zikir">Doa & Zikir</a>
-    </div>
-
-    <ul class="hero-ia__benefits">
-      <li>Rujukan muktabar & ringkas</li>
-      <li>Audio bersegmen (ayat-demi-ayat)</li>
-      <li>PWA ringan untuk capaian pantas</li>
-    </ul>
-  </div>
-</section>
-
-<style>
-.hero-ia{background:linear-gradient(180deg,#249749 0%,#002749 100%);color:#fff}
-.hero-ia__inner{max-width:980px;margin:0 auto;padding:32px 18px;text-align:center}
-.hero-ia h1{font-size:clamp(28px,4.8vw,44px);line-height:1.2;margin:0 0 10px}
-.hero-ia .lead{font-size:clamp(16px,2.2vw,20px);opacity:.95;margin:0 auto 18px;max-width:680px}
-.site-search{display:flex;gap:8px;justify-content:center;margin:14px auto 18px;max-width:680px}
-.site-search input{flex:1;padding:12px 14px;border-radius:12px;border:0;outline:0}
-.site-search button{padding:12px 16px;border-radius:12px;border:0;cursor:pointer}
-.hero-ia__cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 8px}
-.btn{display:inline-block;padding:12px 18px;border-radius:999px;background:#f5f5f5;color:#111;font-weight:600;text-decoration:none}
-.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
-.hero-ia__benefits{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0 0;padding:0;list-style:none;opacity:.9}
-.hero-ia__benefits li{padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
-@media (max-width:520px){.site-search{flex-direction:column}}
-</style>]]></b:widget-setting>
+              <b:widget-setting name='content'><![CDATA[<!-- billboard-ilmu -->
+<ins class="adsbygoogle billboard_ad_slot"
+     style="display:block"
+     data-ad-client="ca-pub-0182550701431501"
+     data-ad-slot="4387815339"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
       <b:include name='html-content'/>
@@ -3427,7 +3408,16 @@ body#layout #hidden{display:none!important}
               <b:section cond='data:view.isLayoutMode or (data:view.isSingleItem and ((data:widgets.HTML any w =&gt; w.sectionId == &quot;post-ads-1&quot;) or (data:widgets.Image any w =&gt; w.sectionId == &quot;post-ads-1&quot;) or (data:widgets.AdSense any w =&gt; w.sectionId == &quot;post-ads-1&quot;)))' id='post-ads-1' maxwidgets='1' name='Before Content' showaddelement='yes'>
                 <b:widget id='HTML7' locked='false' title='{ads}' type='HTML' visible='true'>
                   <b:widget-settings>
-                    <b:widget-setting name='content'><![CDATA[<div class="rr-container"><div data-ad="ilmualam.com_fluid_all_under-title" data-devices="m:1,t:1,d:1"  style="min-height: 280px;" class="demand-supply"></div></div>]]></b:widget-setting>
+                    <b:widget-setting name='content'><![CDATA[<!-- ilmu-before-article -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-0182550701431501"
+     data-ad-slot="7399148173"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                   </b:widget-settings>
                   <b:includable id='main'>
       <b:include name='html-content'/>
@@ -3437,8 +3427,16 @@ body#layout #hidden{display:none!important}
               <b:section cond='data:view.isLayoutMode or (data:view.isSingleItem and ((data:widgets.HTML any w =&gt; w.sectionId == &quot;post-ads-2&quot;) or (data:widgets.Image any w =&gt; w.sectionId == &quot;post-ads-2&quot;) or (data:widgets.AdSense any w =&gt; w.sectionId == &quot;post-ads-2&quot;)))' id='post-ads-2' maxwidgets='1' name='After Content' showaddelement='yes'>
                 <b:widget id='HTML8' locked='false' title='{ads}' type='HTML' visible='true'>
                   <b:widget-settings>
-                    <b:widget-setting name='content'><![CDATA[<div class="rr-container">
-      <div data-ad="ilmualam.com_fluid_all_2025_content_down" data-devices="m:1,t:1,d:1"  style="min-height: 280px;" class="demand-supply"></div></div>]]></b:widget-setting>
+                    <b:widget-setting name='content'><![CDATA[<!-- ilmu-after-article -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-0182550701431501"
+     data-ad-slot="3374116568"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                   </b:widget-settings>
                   <b:includable id='main'>
       <b:include name='html-content'/>
@@ -3449,7 +3447,15 @@ body#layout #hidden{display:none!important}
             <b:section cond='data:view.isLayoutMode or (data:view.isSingleItem and ((data:widgets.HTML any w =&gt; w.sectionId == &quot;post-ads-3&quot;) or (data:widgets.Image any w =&gt; w.sectionId == &quot;post-ads-3&quot;) or (data:widgets.AdSense any w =&gt; w.sectionId == &quot;post-ads-3&quot;)))' id='post-ads-3' maxwidgets='1' name='In-Article' showaddelement='yes'>
               <b:widget id='HTML11' locked='false' title='{ads}' type='HTML' visible='true'>
                 <b:widget-settings>
-                  <b:widget-setting name='content'><![CDATA[<div class="rr-container"> <div data-ad="ilmualam.com_responsive_r_mid_post" data-devices="m:1,t:1,d:1" style="min-height: 250px;" class="demand-supply"></div> </div>]]></b:widget-setting>
+                  <b:widget-setting name='content'><![CDATA[<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-0182550701431501"
+     data-ad-slot="8768070165"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                 </b:widget-settings>
                 <b:includable id='main'>
       <b:include name='html-content'/>
@@ -3474,9 +3480,18 @@ body#layout #hidden{display:none!important}
           <aside class='sidebar-wrap'>
             <b:class cond='data:skin.vars.stickySidebar == &quot;1px&quot;' name='is-sticky'/>
             <b:section class='sidebar' id='sidebar' name='Sidebar' showaddelement='yes'>
-              <b:widget id='HTML4' locked='false' title='{ads}' type='HTML' visible='true'>
+              <b:widget id='HTML2' locked='false' title='Advertisement' type='HTML' visible='true'>
                 <b:widget-settings>
-                  <b:widget-setting name='content'><![CDATA[<div data-ad="ilmualam.com_300x250_sidebar" data-devices="m:0,t:0,d:1" style="min-height: 300px;" class="demand-supply"></div>]]></b:widget-setting>
+                  <b:widget-setting name='content'><![CDATA[<!-- ilmu-sidebar1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-0182550701431501"
+     data-ad-slot="4878769928"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                 </b:widget-settings>
                 <b:includable id='main'>
       <b:include name='html-content'/>
@@ -3615,9 +3630,18 @@ body#layout #hidden{display:none!important}
       <b:include name='html-content'/>
     </b:includable>
               </b:widget>
-              <b:widget id='HTML13' locked='false' title='Advertisement' type='HTML' visible='true'>
+              <b:widget id='HTML4' locked='false' title='Advertisement' type='HTML' visible='true'>
                 <b:widget-settings>
-                  <b:widget-setting name='content'><![CDATA[<div class="rr-container"><div data-ad="ilmualam.com_fluid_all_side_bar_sticky" data-devices="m:0,t:0,d:1"  style="min-height: 600px;" class="demand-supply"></div> </div>]]></b:widget-setting>
+                  <b:widget-setting name='content'><![CDATA[<!-- sidebar-vertical-ilmu -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-0182550701431501"
+     data-ad-slot="6410334284"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
                 </b:widget-settings>
                 <b:includable id='main'>
       <b:include name='html-content'/>
@@ -3635,7 +3659,7 @@ body#layout #hidden{display:none!important}
         <b:section class='container' id='footer-ads' maxwidgets='1' name='Footer ADS' showaddelement='yes'>
           <b:widget id='HTML3' locked='false' title='{ads}' type='HTML' visible='false'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[<div class="rr-container"><div data-ad="ilmualam.com_responsive_hr_endpost" data-devices="m:1,t:1,d:1"  style="min-height:200px;" class="demand-supply"></div></div>]]></b:widget-setting>
+              <b:widget-setting name='content'/>
             </b:widget-settings>
             <b:includable id='main'>
       <b:include name='html-content'/>
@@ -3811,7 +3835,7 @@ body#layout #hidden{display:none!important}
   </b:section>
 </b:if>
 <!-- Site Scripts (vanilla JS, no jQuery) -->
-<b:tag name='script' defer='defer' src='https://cdn.jsdelivr.net/gh/ilmualam/xml@bdeaf9d13882f3525a7f6e73d1cb7ac126270c5b/scripts/vanilla.js' type='text/javascript'/>
+<b:tag defer='defer' name='script' src='https://cdn.jsdelivr.net/gh/ilmualam/xml@fd0b7cd60a1460f744491cf6cce1cbbdabb8111f/scripts/vanilla.js' type='text/javascript'/>
 </b:if>
 <!-- Blogger Scripts -->
 <b:if cond='data:isFeed'>
@@ -3852,8 +3876,6 @@ body#layout #hidden{display:none!important}
 })();
 //]]>
 </script>
-<div class='demand-supply' data-ad='ilmualam.com_sticky_mobile_bottom_mobfloat' data-devices='m:1,t:0,d:0'/>
-<div class='demand-supply' data-ad='ilmualam.com_728x90_sticky_display_bottom_desktop' data-devices='m:0,t:1,d:1'/>
 <!-- Reading Time: auto-inject estimated reading duration on post pages -->
 <script type='text/javascript'>
 //<![CDATA[

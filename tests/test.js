@@ -120,3 +120,21 @@ test('production template does not contain insecure HTTP asset URLs', () => {
     const insecureAssets = [...xml.matchAll(/(?:src|href)\s*=\s*['"]http:\/\/[^'"]+['"]/g)].map((m) => m[0]);
     assert.deepEqual(insecureAssets, [], `Found insecure asset URLs: ${insecureAssets.join(', ')}`);
 });
+
+test('production template shields social lists and collapses unfilled AdSense slots without hiding auto ads', () => {
+    const xml = loadProductionTemplate();
+    assert.match(xml, /\.social > li::before\{[^}]*content:none!important|,\.social > li::before[^{]*\{[^}]*content:none!important|\.social > li:before,\.social > li::before[^{]*\{[^}]*content:none!important/, 'Expected defensive rule disabling injected li::before on .social items');
+    assert.match(xml, /ins\.adsbygoogle\[data-ad-status="unfilled"\]\{display:none!important\}/, 'Expected unfilled AdSense units to hide');
+    assert.match(xml, /\.before-ads:has\(ins\.adsbygoogle\[data-ad-status="unfilled"\]\)/, 'Expected .before-ads container to collapse when ad is unfilled');
+    assert.doesNotMatch(xml, /\.google-auto-placed\{display:none!important\}/, 'Must not hide placed AdSense Auto Ads via CSS');
+    assert.match(xml, /cond='data:widgets\.AdSense\.first and !data:blog\.adsenseClientId'/, 'Must not duplicate adsbygoogle.js when Blogger already injects it via adsenseClientId');
+});
+
+test('vanilla.js pAd executes injected ad scripts and skips duplicate adsbygoogle loader', () => {
+    const js = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'vanilla.js'), 'utf8');
+    const fnMatch = js.match(/function pAd\(sourceSelector, targetEl\)\s*\{[\s\S]*?\n  \}/);
+    assert.ok(fnMatch, 'Expected pAd function in scripts/vanilla.js');
+    assert.match(fnMatch[0], /document\.createElement\('script'\)/, 'pAd must recreate <script> nodes so inline adsbygoogle.push() executes');
+    assert.match(fnMatch[0], /replaceChild\(liveScript, oldScript\)/, 'pAd must replace inert script nodes after mounting wrapper');
+    assert.match(fnMatch[0], /adsbygoogle\.js/, 'pAd must avoid injecting duplicate adsbygoogle.js loaders');
+});
